@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Скалолазные цитатки</title>
+   <style>
+    body {
+      font-family: "Inter", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: url("https://thumbs.dreamstime.com/b/%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0-%D1%81%D0%BA%D0%B0-%D1%8B-36024500.jpg");
+      background-size: cover;
+      color:   #45a049;
+;
+      text-align: center;
+      padding: 1em;
+    }
+
+    #quote {
+      font-size: 1.6rem;
+      max-width: 600px;
+      padding: 1em 1.5em;
+      background: white;
+      border-radius: 1.2em;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      transition: opacity 0.3s ease;
+      opacity: 0;
+      line-height: 1.4;
+      min-height: 4em;
+    }
+
+    button {
+      margin-top: 2em;
+      padding: 0.8em 1.5em;
+      font-size: 1rem;
+      border: none;
+      border-radius: 0.5rem;
+      background: #4caf50;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #45a049;
+      transform: translateY(-2px);
+    }
+
+    .bordered-text {
+      background: #45a049;
+      color: white;
+        border: 2px solid rgb(108, 108, 138);
+        padding: 1rem;
+      border-radius: 2rem;
+
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <h1 class="bordered-text">Цитаты просветленных скалолазов</h1>
+    </div>
+    <div id="quote">Gtkjsdcjk</div>
+    <button type="button" id="nextButton">Давай ещё!</button>
+</body>
+<script>
+let quotesArray = [
+  "Ростовухи не существует. — Александр Иванов",
+  "Главное правило скалолазания — держись за то, что держит тебя!",
+  "Скалолазание: когда “отпустить ситуацию” — не лучший вариант.",
+  "Я не боюсь падать. Я боюсь приземляться.",
+  "Скалолазы не потеют — они выделяют жидкую решимость.",
+  "Все нормальные люди ходят по земле. А мы просто не поняли инструкцию.",
+  "Я не падаю — я просто тестирую гравитацию.",
+  "Если гора не идёт к тебе — обнови GPS, может, она уже пришла.",
+  "Тренирую выносливость: держусь за жизнь одной рукой и улыбаюсь.",
+  "Иногда мне кажется, что скала шепчет: “Отвали.” Но я всё равно держусь.",
+  "Когда часы показывают 'максимальную интенсивность' на скалах, значит, нога всё-таки соскользнула.",
+  "Мои умные часы не понимают, что паника на скале — тоже вид кардионагрузки.",
+  "Моя мотивация долезть до следующей оттяжки растёт прямо пропорционально расстоянию до предыдущей.",
+  "Чем дальше предыдущая оттяжка, тем больше я верю в Бога и трение.",
+  "Никто не идеален… кроме того, кто лезет последним и снимает оттяжки.",
+  "Скалолазание — это когда отпуск выглядит как ещё одна тренировка.",
+  "В скалолазании как в жизни: все ищут зацепки, но главное — не терять баланс.",
+  "Скалолазание — самое увлекательное занятие на свежем воздухе, сопряжённое с риском смерти. На втором месте — дразнить медведей. Тоже весело, но недолго.",
+  "Скалолазание: спорт, где “думай ногами” — не метафора.",
+  "Настоящее лазание начинается тогда, когда руки уже всё, а трасса — ещё нет.",
+  "На разминку я всегда ищу лёгкие трассы, но у них, похоже, режим 'невидимости'.",
+  "Я не падаю, я просто проверяю, насколько сегодня мягкие маты.",
+  "В боулдеринге не бывает ошибок — только 'ещё одна попытка'.",
+  "Боулдеринг — это когда пять движений кажутся лёгкими… пока сам их не попробуешь.",
+  "Запах боулдер-зала — смесь магнезии, пота и разбитых надежд.",
+  "Боулдеринг — это когда ты устаёшь после разминки и называешь это 'день отдыха'.",
+  "После боулдеринга у меня болит всё, кроме уверенности. Её просто нет.",
+  "Боулдеринг — это как йога, только больнее и без просветления.",
+  "Боулдеринг учит терпению. Особенно, когда кто-то лезет твою трассу в пятый раз подряд.",
+  "Пять движений, сто падений.",
+  "Если не сорвался — значит, разминка.",
+  "Боулдеринг: когда стена — твой главный соперник и лучший психотерапевт."
+];
+let quoteDiv = document.getElementById("quote");
+const nextButton = document.getElementById("nextButton");
+let lastIndex = -1;
+function getRandomQuote(){
+  let index;
+  do {
+    index = Math.floor(Math.random()*quotesArray.length);
+  } while (index === lastIndex);
+  lastIndex = index;
+  return quotesArray[index];
+}
+
+function typewriterEffect(text){
+  quoteDiv.classList.remove("typewriter");
+  quoteDiv.innerHTML = "";
+  quoteDiv.style.opacity = 1;
+  const span = document.createElement("span");
+  quoteDiv.appendChild(span);
+
+  let i = 0;
+  function type(){
+    if (i<text.length){
+      span.textContent += text.charAt(i);
+      i++;
+      setTimeout(type, 20);
+    }
+  }
+  type();
+  quoteDiv.classList.add("typewriter");
+}
+function showQuote(){
+  quoteDiv.style.opacity = 0;
+    setTimeout(() => {
+    const newQuote = getRandomQuote();
+    typewriterEffect(newQuote);
+}, 300);
+}
+nextButton.addEventListener("click",
+  showQuote);
+</script>
+</html>
